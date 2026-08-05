@@ -34,22 +34,22 @@ app.use(
 
     // Local enviroment
 
-    // origin: (origin, callback) => {
-    //   // Allow requests with no origin (like mobile apps, curl, or server-to-server)
-    //   if (!origin) return callback(null, true);
+    origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps, curl, or server-to-server)
+      if (!origin) return callback(null, true);
 
-    //   if (allowedOrigins.indexOf(origin) !== -1) {
-    //     callback(null, true);
-    //   } else {
-    //     console.warn("CORS blocked origin:", origin);
-    //     callback(null, true); // Allow for now, change to false in production for strict security
-    //   }
-    // },
+      if (allowedOrigins.indexOf(origin) !== -1) {
+        callback(null, true);
+      } else {
+        console.warn("CORS blocked origin:", origin);
+        callback(null, true); // Allow for now, change to false in production for strict security
+      }
+    },
 
-    // Online enviroment
-    origin: [
-      "https://buz-system-jp-main-client.vercel.app/"
-    ],
+    // // Online enviroment
+    // origin: [
+    //   "https://buz-system-jp-main-client.vercel.app/"
+    // ],
 
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
