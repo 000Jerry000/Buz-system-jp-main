@@ -11,8 +11,8 @@ import { exec } from "child_process";
 import { promisify } from "util";
 import AdmZip from "adm-zip";
 import { XMLParser, XMLBuilder } from "fast-xml-parser";
-import { Data } from "@/models/data";
-import { AuthenticatedRequest } from "@/middleware/auth";
+import { Data } from "../models/data";
+import { AuthenticatedRequest } from "../middleware/auth";
 
 const execAsync = promisify(exec);
 

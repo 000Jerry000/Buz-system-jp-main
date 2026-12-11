@@ -1,10 +1,10 @@
 import { Response } from "express";
 import path from "path";
-import { writeFileSync } from "fs";
+import { writeFileSync, existsSync } from "fs";
 import AdmZip from "adm-zip";
 import { XMLParser, XMLBuilder } from "fast-xml-parser";
-import { Data } from "@/models/data";
-import { AuthenticatedRequest } from "@/middleware/auth";
+import { Data } from "../models/data";
+import { AuthenticatedRequest } from "../middleware/auth";
 
 interface CellData {
   sheet: string;
@@ -113,10 +113,13 @@ export const exportExcel = async (req: AuthenticatedRequest, res: Response) => {
           : item.value,
     }));
 
-    const templatePath = path.join(
-      process.cwd(),
-      "templates/template.xlsx"
-    );
+    // First path = original behaviour (local and Railway); the second is used on Vercel.
+    const templateCandidates = [
+      path.join(process.cwd(), "templates/template.xlsx"),
+      path.join(__dirname, "../templates/template.xlsx"),
+    ];
+    const templatePath =
+      templateCandidates.find((p) => existsSync(p)) ?? templateCandidates[0];
     const zip = new AdmZip(templatePath);
 
     // Modify each sheet directly in the zip

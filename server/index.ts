@@ -59,6 +59,17 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
+// Connect to MongoDB before handling each request (reuses the cached connection).
+// Needed on Vercel, where the startup block at the bottom of this file does not run.
+app.use(async (_req, _res, next) => {
+  try {
+    await connectToDatabase();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
@@ -108,17 +119,21 @@ app.use(
   }
 );
 
-// Start server after DB connection
-connectToDatabase()
-  .then(() => {
-    console.log("✅ Connected to MongoDB");
-    app.listen(PORT, () => {
-      console.log(`🚀 Express server running on port ${PORT}`);
-      console.log(`📊 Health check: http://localhost:${PORT}/api/health`);
+// Start server after DB connection (local development and Railway).
+// On Vercel the platform runs the exported app instead, so this block is skipped there.
+if (!process.env.VERCEL) {
+  connectToDatabase()
+    .then(() => {
+      console.log("✅ Connected to MongoDB");
+      app.listen(PORT, () => {
+        console.log(`🚀 Express server running on port ${PORT}`);
+        console.log(`📊 Health check: http://localhost:${PORT}/api/health`);
+      });
+    })
+    .catch((err) => {
+      console.error("❌ Failed to connect to MongoDB", err);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error("❌ Failed to connect to MongoDB", err);
-    process.exit(1);
-  });
+}
 
+export default app;

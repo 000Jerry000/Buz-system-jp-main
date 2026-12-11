@@ -12,7 +12,7 @@
 //部門別販売計画 SalesPlanByDepartment
 //利益計画表 ProfitPlaningTable
 
-import { Data, DataType } from "@/models/data";
+import { Data, DataType } from "../models/data";
 
 // Helper function to build sheet data
 const buildSheetData = (
