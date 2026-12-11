@@ -67,7 +67,7 @@ export const authService = {
       password: hashed,
     });
     // Seed initial sheets for this user in the background (fetch endpoint seeds on-demand if needed)
-    seedSheetsForUser(String(created._id)).catch((e) => {
+    await seedSheetsForUser(String(created._id)).catch((e) => {
       console.error("Seeding sheets failed for user", created._id, e)
     })
     const token = jwt.sign(
@@ -111,7 +111,7 @@ export const authService = {
     });
     
     // Seed initial sheets for this user in the background to avoid request timeout
-    seedSheetsForUser(String(created._id)).catch((e) => {
+    await seedSheetsForUser(String(created._id)).catch((e) => {
       console.error("Seeding sheets failed for user", created._id, e)
     })
     

@@ -2,7 +2,7 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 import mongoose from 'mongoose'
-import { Data } from '@/models/data'
+import { Data } from '../models/data'
 import { sheetsData } from './sheets'
 
 const isFormula = (v: unknown): v is string => typeof v === 'string' && v.trim().startsWith('=')
