@@ -1,7 +1,7 @@
 import express from 'express'
 import { authenticateToken, AuthenticatedRequest } from '../middleware/auth'
-import { Data } from '@/models/data'
-import { seedSheetsForUser, sheetsData } from '@/scripts/sheets'
+import { Data } from '../models/data'
+import { seedSheetsForUser, sheetsData } from '../scripts/sheets'
 
 // Helper function to check if a value is a formula
 const isFormula = (v: unknown): v is string => typeof v === 'string' && v.trim().startsWith('=')
